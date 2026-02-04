@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <style>
+:root {
+    --red: #d90429;
+    --text: #edf2f4;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+/* ===== BODY BACKGROUND IMAGE ===== */
+body {
+    background: url("bebe.jpg") center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    color: var(--text);
+}
+
+/* dark overlay for readability */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(3px);
+    z-index: 0;
+}
+
+/* keep content above overlay */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hidden { display: none !important; }
+
+/* ===== TYPEWRITER ===== */
+#typewriter {
+    font-size: 2.4rem;
+    color: white;
+    text-align: center;
+}
+
+.cursor {
+    width: 3px;
+    background: white;
+    animation: blink 0.7s infinite;
+    margin-left: 5px;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ===== BUTTONS (WHITE STYLE) ===== */
+button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    background: white;
+    color: black;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,255,255,0.4);
+}
+
+/* ===== MENU ===== */
+.menu-container {
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    margin: 15px 0;
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.1rem;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.2);
+}
+
+/* ===== MODALS ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    width: 92%;
+    max-width: 700px;
+    padding: 30px;
+    background: rgba(20,20,20,0.95);
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* ===== SLIDESHOW ===== */
+.slideshow-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding: 20px 0;
+}
+
+.slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+}
+
+.slide img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.slide-caption {
+    margin-top: 10px;
+    font-style: italic;
+    color: #ffb3b3;
+}
+
+/* ===== GAME ===== */
+#game-canvas {
+    border-radius: 10px;
+    background: black;
+    border: 2px solid white;
+}
+</style>
+
+</head>
+<body>
+
+    <div id="landing-page" class="container">
+        <h1 id="typewriter"></h1><span class="cursor"></span>
+        <div style="text-align: center;"><button id="btn-go" class="hidden">GO Next</button></div>
+    </div>
+
+    <div id="menu-page" class="menu-container hidden">
+        <h2 style="color: var(--red); margin-bottom: 20px;">Welcome, My Love</h2>
+        <div class="card" onclick="openModal('letter-modal')">💌 Letter for You</div>
+        <div class="card" onclick="openModal('journey-modal')">🎞️ Our Journey</div>
+        <div class="card" onclick="showQuestion()">💭 Birthday Wish</div>
+
+    </div>
+
+    <div id="letter-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('letter-modal')">&times;</span>
+            <h2 style="color: var(--red); margin-bottom: 15px;">To My Dearest...</h2>
+            <p style="line-height: 1.6; font-size: 1.1rem;">
+                Happy Birthday! <br><br>
+                From our very first "Hello" to the present moment, every second with you has been a treasure. 
+                I wanted to create this little space just for us to remind you how much you mean to me. 
+                You are my best friend, my home, and my greatest adventure. I just want to say na Happy Happy
+                happy birthday to the most strongest, prettiest, hardworking girlfriend I know. From being a
+                daughter, from being a friend to your friends, for being bestfriends sa mga girlies mo. I just want
+                to remind you na you're wonderful in our eyes, in our life. Thank you for being my constant
+                even when the days feel heavy. You're a wonderful person who gives love so freely without asking for 
+                anything in return. I see how much effort you put into everything you do. You carry so much on your
+                shoulders, yet you still choose to smile, to fight, to care, and to show up for the people you Love
+                I'm so proud of you, many people don't know your struggles, yet you still choose to care, to show up,
+                to fight and to smile. On your birthday I just want to remind you na you're deeply loved, valued,
+                and appreciated, not just today, but every single day. I'm so grateful to walk this life with you,
+                to grow with you, and to love you in all the ways you deserve. Happy Happy Happy birthday to my prettiest
+                girl, I'm always here for you, through every high and low. You're my Bleszing, my safe place, and my forever.
+                I promise that you're not only special on your special day, I'll always make you special in every single day.
+                I love you!!! 
+                 <br><br>
+                Love always, <br>
+                [Your boyfriend]
+            </p>
+        </div>
+    </div>
+
+    <div id="journey-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('journey-modal')">&times;</span>
+            <h2 style="color: var(--red);">Our Journey</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">(Swipe or Scroll Left/Right)</p>
+            <div class="slideshow-container">
+                <div class="slide">
+                    <img src="1.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                 <div class="slide">
+                    <img src="2.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                 <div class="slide">
+                    <img src="3.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                 <div class="slide">
+                    <img src="4.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                 <div class="slide">
+                    <img src="5.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                 <div class="slide">
+                    <img src="6.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                 <div class="slide">
+                    <img src="7.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                 <div class="slide">
+                    <img src="8.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                 <div class="slide">
+                    <img src="9.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                 <div class="slide">
+                    <img src="10.jpg" alt="The Start">
+                    <p class="slide-caption">Where it all began...</p>
+                </div>
+                <div class="slide">
+                    <img src="11.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>
+                <div class="slide">
+                    <img src="12.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>
+                <div class="slide">
+                    <img src="13.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>
+                <div class="slide">
+                    <img src="14.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>
+                <div class="slide">
+                    <img src="15.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>
+                <div class="slide">
+                    <img src="16.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>
+                <div class="slide">
+                    <img src="17.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>
+                <div class="slide">
+                    <img src="18.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>
+                <div class="slide">
+                    <img src="19.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>
+                <div class="slide">
+                    <img src="20.jpg" alt="A Memory">
+                    <p class="slide-caption">One of my favorite days.</p>
+                </div>                
+                <div class="slide">
+                    <img src="21.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="22.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="23.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="24.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="25.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="26.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="27.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="28.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="29.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="30.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="31.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+                <div class="slide">
+                    <img src="32.jpg" alt="The Present">
+                    <p class="slide-caption">To the present and forever.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="question-page" class="hidden" style="text-align:center; width:90%; max-width:500px;">
+    <h2 style="color:white; margin-bottom:20px;">
+        🎂 What do you want in your next birthday, anything?
+    </h2>
+
+    <form action="https://formsubmit.co/jpenggu@gmail.com" method="POST">
+        <textarea 
+            name="birthday_wish"
+            placeholder="Type your answer here..."
+            required
+            style="width:100%; height:120px; padding:10px; border-radius:8px; border:none; resize:none; font-size:1rem;">
+        </textarea>
+
+        <br><br>
+
+        <button type="submit">Send My Wish 💌</button>
+
+        <!-- settings -->
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_subject" value="Birthday Wish Response">
+    </form>
+
+    <br>
+    <button onclick="location.reload()">Back</button>
+</div>
+
+
+    <script>
+        // Typewriter Effect
+        const text = "Happy Birthday, My Love...";
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, 100);
+            } else {
+                document.getElementById("btn-go").classList.remove("hidden");
+            }
+        }
+
+        // Navigation & Modals
+        document.getElementById("btn-go").onclick = () => {
+            document.getElementById("landing-page").classList.add("hidden");
+            document.getElementById("menu-page").classList.remove("hidden");
+            const music = document.getElementById("bg-music");
+            music.volume = 0;
+            music.play();
+
+            let fade = setInterval(() => {
+                if (music.volume < 1) music.volume += 0.05;
+                else clearInterval(fade);
+            }, 200);
+
+        };
+
+        function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+        function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+        function showGame() {
+            document.getElementById("menu-page").classList.add("hidden");
+            document.getElementById("game-page").classList.remove("hidden");
+            initGame();
+        }
+
+        function showQuestion() {
+            document.getElementById("menu-page").classList.add("hidden");
+            document.getElementById("question-page").classList.remove("hidden");
+        }
+
+
+        window.onload = type;
+    </script>
+    <audio id="bg-music" src="music.mp3" loop></audio>
+
+</body>
+</html>
